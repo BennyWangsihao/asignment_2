@@ -1,0 +1,126 @@
+:root {
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f8fafc;
+  --soft-text: #cbd5e1;
+  --button: #818cf8;
+  --button-hover: #a5b4fc;
+  --progress-bg: #374151;
+  --progress-fill: #c4b5fd;
+}
+
+/*
+  I changed the original media player into FocusFlow, a study music player.
+  The dark background and soft purple buttons were chosen to create a calm,
+  low-distraction mood for relaxation and focused work.
+*/
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header,
+footer {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+header p,
+footer {
+  color: var(--soft-text);
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.media-player,
+.timer-box {
+  background: var(--card);
+  padding: 20px;
+  margin: 25px 0;
+  border-radius: 20px;
+  text-align: center;
+}
+
+video {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.custom-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 15px;
+}
+
+button {
+  background: var(--button);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--button-hover);
+}
+
+button img {
+  width: 24px;
+  height: 24px;
+}
+
+#progress-bar {
+  flex: 1;
+  height: 10px;
+  background: var(--progress-bg);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#progress-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--progress-fill);
+}
+
+#timer-display {
+  font-size: 42px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+/*
+  The focus timer is the extra interactive feature. It fits the study music
+  context because users often listen to calm music while working for a set time.
+  The timer gives simple feedback when the session starts, resets or finishes.
+*/
+
+#timer-message {
+  color: var(--soft-text);
+  margin-top: 10px;
+}
+
+footer a {
+  color: var(--progress-fill);
+}
+
+@media (max-width: 600px) {
+  .custom-controls {
+    flex-direction: column;
+  }
+
+  #progress-bar {
+    width: 100%;
+  }
+}

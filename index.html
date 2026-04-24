@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow</title>
+    <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>FocusFlow</h1>
+      <p>A simple study music player for focus and relaxation.</p>
+    </header>
+
+    <main class="container">
+      <section class="media-player">
+        <video id="custom-video-player" controls>
+          <source
+            src="https://thelongesthumstore.sgp1.cdn.digitaloceanspaces.com/IM-2250/miac.mp4"
+            type="video/mp4"
+          />
+        </video>
+
+        <div class="custom-controls">
+          <button id="play-pause-btn">
+            <img
+              id="play-pause-img"
+              src="https://img.icons8.com/ios-glyphs/30/play--v1.png"
+              alt="Play"
+            />
+          </button>
+
+          <button id="mute-btn">Mute</button>
+
+          <div id="progress-bar">
+            <span id="progress-bar-fill"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="timer-box">
+        <h2>Focus Timer</h2>
+        <p id="timer-display">25:00</p>
+        <button id="start-timer-btn">Start</button>
+        <button id="reset-timer-btn">Reset</button>
+        <p id="timer-message">Start a calm study session.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Play and pause icons by <a href="https://icons8.com">Icons8</a>.</p>
+    </footer>
+  </body>
+</html>
