@@ -16,9 +16,13 @@
       the basic structure of the provided assignment code: a header, main media
       player area, custom controls and footer. I changed the title and content so
       the page feels like a calm study music player rather than a general media
-      player. The audio file comes from the Assignment 2 media resources, and the
-      minimal wording helps users understand the purpose quickly. I also removed
-      the original navigation because a study interface should reduce distraction.
+      player.
+
+      I used the relaxation/study audio file from the Assignment 2 media
+      resources as the main media. I also added a muted looping video in the
+      cover area as an ambient visual layer. This video is not the main media
+      control; it supports the mood of the study music player by making the page
+      feel more atmospheric without distracting from the audio or timer.
     -->
 
     <header>
@@ -29,9 +33,18 @@
     <main class="container">
       <section class="media-player">
         <div class="cover">
-          <p class="small-label">Now Playing</p>
-          <h2>Ambient Wave</h2>
-          <p>Relaxation / Study Track</p>
+          <video class="cover-video" autoplay muted loop playsinline>
+            <source
+              src="https://thelongesthumstore.sgp1.cdn.digitaloceanspaces.com/IM-2250/miac.mp4"
+              type="video/mp4"
+            />
+          </video>
+
+          <div class="cover-content">
+            <p class="small-label">Now Playing</p>
+            <h2>Ambient Wave</h2>
+            <p>Relaxation / Study Track</p>
+          </div>
         </div>
 
         <audio id="custom-audio-player" controls>
@@ -72,6 +85,10 @@
       <p>
         Audio source: erokia ambient wave track provided in the Assignment 2
         media resources.
+      </p>
+      <p>
+        Ambient video source: miac.mp4 provided in the Assignment 2 media
+        resources.
       </p>
       <p>Icons by <a href="https://icons8.com">Icons8</a>.</p>
     </footer>
