@@ -2,18 +2,24 @@
   --bg: #111827;
   --card: #1f2937;
   --text: #f8fafc;
-  --soft-text: #cbd5e1;
+  --soft: #cbd5e1;
   --button: #818cf8;
   --button-hover: #a5b4fc;
-  --progress-bg: #374151;
-  --progress-fill: #c4b5fd;
+  --bar: #374151;
+  --fill: #c4b5fd;
 }
 
 /*
-  I changed the original media player into FocusFlow, a study music player.
-  The dark background and soft purple buttons were chosen to create a calm,
-  low-distraction mood for relaxation and focused work.
-/
+  The visual style was changed to support the relaxation/study context. I used
+  a dark blue background because it feels calmer than the original light grey
+  design and reduces visual distraction. The purple buttons and progress bar
+  create a soft point of interaction without becoming too bright or energetic.
+  Rounded cards are used for both the audio player and the timer so the page
+  feels consistent and gentle. I kept the layout simple because the main user
+  goal is not to browse many sections, but to press play and begin focusing.
+  The responsive media query makes the controls stack on smaller screens, which
+  improves usability on phones and narrow browser windows.
+*/
 
 body {
   font-family: Arial, Helvetica, sans-serif;
@@ -30,17 +36,17 @@ footer {
 
 header p,
 footer {
-  color: var(--soft-text);
+  color: var(--soft);
 }
 
 .container {
   width: 90%;
   max-width: 900px;
-  margin: 0 auto;
+  margin: auto;
 }
 
 .media-player,
-.timer-box {
+.timer {
   background: var(--card);
   padding: 20px;
   margin: 25px 0;
@@ -48,12 +54,11 @@ footer {
   text-align: center;
 }
 
-video {
+audio {
   width: 100%;
-  border-radius: 15px;
 }
 
-.custom-controls {
+.controls {
   display: flex;
   gap: 15px;
   align-items: center;
@@ -63,7 +68,7 @@ video {
 button {
   background: var(--button);
   color: white;
-  border: none;
+  border: 0;
   border-radius: 20px;
   padding: 10px 14px;
   cursor: pointer;
@@ -78,20 +83,20 @@ button img {
   height: 24px;
 }
 
-#progress-bar {
+#progress {
   flex: 1;
   height: 10px;
-  background: var(--progress-bg);
+  background: var(--bar);
   border-radius: 20px;
   overflow: hidden;
   cursor: pointer;
 }
 
-#progress-bar-fill {
+#progress-fill {
   display: block;
-  height: 100%;
   width: 0;
-  background: var(--progress-fill);
+  height: 100%;
+  background: var(--fill);
 }
 
 #timer-display {
@@ -100,27 +105,21 @@ button img {
   margin: 10px 0;
 }
 
-/*
-  The focus timer is the extra interactive feature. It fits the study music
-  context because users often listen to calm music while working for a set time.
-  The timer gives simple feedback when the session starts, resets or finishes.
-*/
-
 #timer-message {
-  color: var(--soft-text);
+  color: var(--soft);
   margin-top: 10px;
 }
 
 footer a {
-  color: var(--progress-fill);
+  color: var(--fill);
 }
 
 @media (max-width: 600px) {
-  .custom-controls {
+  .controls {
     flex-direction: column;
   }
 
-  #progress-bar {
+  #progress {
     width: 100%;
   }
 }
