@@ -1,79 +1,76 @@
-const video = document.querySelector("#custom-video-player");
-const playPauseBtn = document.querySelector("#play-pause-btn");
-const playPauseImg = document.querySelector("#play-pause-img");
+const audio = document.querySelector("#custom-audio-player");
+const playBtn = document.querySelector("#play-btn");
+const playImg = document.querySelector("#play-img");
 const muteBtn = document.querySelector("#mute-btn");
-const progressBar = document.querySelector("#progress-bar");
-const progressBarFill = document.querySelector("#progress-bar-fill");
+const progress = document.querySelector("#progress");
+const progressFill = document.querySelector("#progress-fill");
 
-video.removeAttribute("controls");
+audio.removeAttribute("controls");
 
 /*
-  I removed the default video controls so the player can use a custom interface.
-  This keeps the design simple and consistent with the calm FocusFlow study theme.
+  I removed the browser's default audio controls so the player could have a
+  custom interface that matches the FocusFlow design. The JavaScript only adds
+  the essential media functions: play and pause, mute and unmute, progress
+  feedback, and progress seeking. I kept the code simple because the context is
+  study music, so the interaction should be easy to understand and not visually
+  busy. The progress bar gives useful feedback by showing how far the audio has
+  played, and clicking the bar allows the user to move through the track directly.
 */
 
-playPauseBtn.addEventListener("click", togglePlayPause);
-muteBtn.addEventListener("click", toggleMute);
-video.addEventListener("timeupdate", updateProgress);
-progressBar.addEventListener("click", seekVideo);
-
-function togglePlayPause() {
-  if (video.paused) {
-    video.play();
-    playPauseImg.src = "https://img.icons8.com/ios-glyphs/30/pause--v1.png";
+playBtn.addEventListener("click", function () {
+  if (audio.paused) {
+    audio.play();
+    playImg.src = "https://img.icons8.com/ios-glyphs/30/pause--v1.png";
   } else {
-    video.pause();
-    playPauseImg.src = "https://img.icons8.com/ios-glyphs/30/play--v1.png";
+    audio.pause();
+    playImg.src = "https://img.icons8.com/ios-glyphs/30/play--v1.png";
   }
-}
+});
 
-function toggleMute() {
-  video.muted = !video.muted;
+muteBtn.addEventListener("click", function () {
+  audio.muted = !audio.muted;
+  muteBtn.textContent = audio.muted ? "Unmute" : "Mute";
+});
 
-  if (video.muted) {
-    muteBtn.textContent = "Unmute";
-  } else {
-    muteBtn.textContent = "Mute";
-  }
-}
+audio.addEventListener("timeupdate", function () {
+  const percent = (audio.currentTime / audio.duration) * 100;
+  progressFill.style.width = percent + "%";
+});
 
-function updateProgress() {
-  const progress = (video.currentTime / video.duration) * 100;
-  progressBarFill.style.width = progress + "%";
-}
-
-function seekVideo(event) {
-  const barWidth = progressBar.offsetWidth;
-  const clickPosition = event.offsetX;
-  video.currentTime = (clickPosition / barWidth) * video.duration;
-}
+progress.addEventListener("click", function (event) {
+  const percent = event.offsetX / progress.offsetWidth;
+  audio.currentTime = percent * audio.duration;
+});
 
 /*
-  The focus timer is my additional interactive feature. It supports the study
-  context by helping users work with calm music for a set focus session.
+  The focus timer is my additional interactive feature. I chose it because study
+  music is often used with timed work sessions, so the feature connects directly
+  to the selected context rather than feeling decorative. When the user starts
+  the timer, the countdown provides clear feedback and encourages them to stay in
+  a focused state. The reset button gives control back to the user if they want
+  to restart the session. AI assistance was used to help plan and simplify the
+  structure of this code, but the final design decisions were based on the
+  assignment context and the need for a calm, usable media player.
 */
 
 const timerDisplay = document.querySelector("#timer-display");
-const startTimerBtn = document.querySelector("#start-timer-btn");
-const resetTimerBtn = document.querySelector("#reset-timer-btn");
 const timerMessage = document.querySelector("#timer-message");
+const startBtn = document.querySelector("#start-btn");
+const resetBtn = document.querySelector("#reset-btn");
 
 let timeLeft = 25 * 60;
 let timer = null;
 
-startTimerBtn.addEventListener("click", startTimer);
-resetTimerBtn.addEventListener("click", resetTimer);
-
-function startTimer() {
-  if (timer !== null) return;
+startBtn.addEventListener("click", function () {
+  if (timer) return;
 
   timerMessage.textContent = "Focus session started.";
 
   timer = setInterval(function () {
     timeLeft--;
 
-    const minutes = Math.floor(timeLeft / 60);
-    const seconds = timeLeft % 60;
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
 
     timerDisplay.textContent =
       minutes + ":" + seconds.toString().padStart(2, "0");
@@ -84,12 +81,12 @@ function startTimer() {
       timerMessage.textContent = "Session complete. Take a short break.";
     }
   }, 1000);
-}
+});
 
-function resetTimer() {
+resetBtn.addEventListener("click", function () {
   clearInterval(timer);
   timer = null;
   timeLeft = 25 * 60;
   timerDisplay.textContent = "25:00";
   timerMessage.textContent = "Start a calm study session.";
-}
+});
