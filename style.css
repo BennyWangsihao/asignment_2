@@ -15,8 +15,8 @@
   design and reduces visual distraction. The purple buttons and progress bar
   create a soft point of interaction without becoming too bright or energetic.
   Rounded cards are used for both the audio player and the timer so the page
-  feels consistent and gentle. I kept the layout simple because the main user
-  goal is not to browse many sections, but to press play and begin focusing.
+  feels consistent and gentle. The ambient video cover gives the player a more
+  complete visual identity while still keeping the audio as the main media.
   The responsive media query makes the controls stack on smaller screens, which
   improves usability on phones and narrow browser windows.
 */
@@ -32,6 +32,11 @@ header,
 footer {
   text-align: center;
   padding: 30px 20px;
+}
+
+header h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
 }
 
 header p,
@@ -52,6 +57,48 @@ footer {
   margin: 25px 0;
   border-radius: 20px;
   text-align: center;
+}
+
+.cover {
+  position: relative;
+  min-height: 260px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  background: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+  padding: 60px 20px;
+}
+
+.cover h2 {
+  font-size: 38px;
+  margin: 10px 0;
+}
+
+.cover p {
+  color: var(--soft);
+}
+
+.small-label {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
 }
 
 audio {
@@ -115,6 +162,10 @@ footer a {
 }
 
 @media (max-width: 600px) {
+  header h1 {
+    font-size: 36px;
+  }
+
   .controls {
     flex-direction: column;
   }
