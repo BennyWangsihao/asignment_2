@@ -10,6 +10,17 @@
   </head>
 
   <body>
+    <!--
+      I chose the Music for relaxation/study context and redesigned the original
+      media player as FocusFlow. Instead of replacing the whole website, I kept
+      the basic structure of the provided assignment code: a header, main media
+      player area, custom controls and footer. I changed the title and content so
+      the page feels like a calm study music player rather than a general media
+      player. The audio file comes from the Assignment 2 media resources, and the
+      minimal wording helps users understand the purpose quickly. I also removed
+      the original navigation because a study interface should reduce distraction.
+    -->
+
     <header>
       <h1>FocusFlow</h1>
       <p>A simple study music player for focus and relaxation.</p>
@@ -17,17 +28,18 @@
 
     <main class="container">
       <section class="media-player">
-        <video id="custom-video-player" controls>
+        <audio id="custom-audio-player" controls>
           <source
-            src="https://thelongesthumstore.sgp1.cdn.digitaloceanspaces.com/IM-2250/miac.mp4"
-            type="video/mp4"
+            src="https://thelongesthumstore.sgp1.cdn.digitaloceanspaces.com/IM-2250/erokia_ambient-wave-56-msfxp7-78.mp3"
+            type="audio/mp3"
           />
-        </video>
+          Your browser does not support the audio element.
+        </audio>
 
-        <div class="custom-controls">
-          <button id="play-pause-btn">
+        <div class="controls">
+          <button id="play-btn" aria-label="Play or pause audio">
             <img
-              id="play-pause-img"
+              id="play-img"
               src="https://img.icons8.com/ios-glyphs/30/play--v1.png"
               alt="Play"
             />
@@ -35,23 +47,27 @@
 
           <button id="mute-btn">Mute</button>
 
-          <div id="progress-bar">
-            <span id="progress-bar-fill"></span>
+          <div id="progress">
+            <span id="progress-fill"></span>
           </div>
         </div>
       </section>
 
-      <section class="timer-box">
+      <section class="timer">
         <h2>Focus Timer</h2>
         <p id="timer-display">25:00</p>
-        <button id="start-timer-btn">Start</button>
-        <button id="reset-timer-btn">Reset</button>
+        <button id="start-btn">Start</button>
+        <button id="reset-btn">Reset</button>
         <p id="timer-message">Start a calm study session.</p>
       </section>
     </main>
 
     <footer>
-      <p>Play and pause icons by <a href="https://icons8.com">Icons8</a>.</p>
+      <p>
+        Audio source: erokia ambient wave track provided in the Assignment 2
+        media resources.
+      </p>
+      <p>Icons by <a href="https://icons8.com">Icons8</a>.</p>
     </footer>
   </body>
 </html>
